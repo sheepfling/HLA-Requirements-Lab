@@ -1659,10 +1659,28 @@ def _render_requirement_record(
 
 
 def _render_operations(model: DocumentModel, profile: PublicationProfile) -> list[str]:
-    table_source_paths = {item.source.path for item in model.tables}
-    operational_elements = tuple(
-        item for item in model.content_elements if item.source.path not in table_source_paths
-    )
+    tables_by_source: dict[str, list[Table]] = defaultdict(list)
+    for table in model.tables:
+        tables_by_source[table.source.path].append(table)
+
+    def is_prose(item: ContentElement) -> bool:
+        source = item.source
+        tables = tables_by_source.get(source.path, ())
+        if not tables:
+            return True
+        # Legacy whole-file paragraphs have no end line. Keep those suppressed,
+        # but render explicitly scoped 2010 prose outside every table span.
+        return (
+            model.document_id.endswith("-2010")
+            and source.end_line is not None
+            and all(
+                table.source.end_line is not None
+                and (source.end_line < table.source.line or table.source.end_line < source.line)
+                for table in tables
+            )
+        )
+
+    operational_elements = tuple(filter(is_prose, model.content_elements))
     elements = {item.id: item for item in operational_elements}
     children: dict[str, tuple[ContentElement, ...]] = {}
     grouped_children: dict[str, list[ContentElement]] = defaultdict(list)
@@ -2584,7 +2602,9 @@ def _merge_continuation_table_rows(
         "table-family-table-38",
         "table-family-table-39",
     }:
-        key_column = "Name" if family.id in {"table-family-table-31", "table-family-table-32"} else "Byte"
+        key_column = (
+            "Name" if family.id in {"table-family-table-31", "table-family-table-32"} else "Byte"
+        )
         for row in rows:
             if key_column in row:
                 result.append(dict(row))
