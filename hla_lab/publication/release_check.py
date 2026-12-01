@@ -16,7 +16,7 @@ from pydantic import BaseModel, ConfigDict, Field
 from hla_lab.diagrams.state_machine_inventory import StateMachineInventory
 from hla_lab.paths import document_roots, repository_root, resources
 from hla_lab.publication.hla_pdf_sniffer import sniff_hla_pdf
-from hla_lab.publication.pdf_sniffer import PdfSniffReport
+from hla_lab.publication.pdf_sniffer import PdfSniffReport, semantic_anchors
 from hla_lab.publication.publication_registry import (
     Publication,
     ReleaseManifest,
@@ -73,6 +73,7 @@ class ProjectReleaseReport(BaseModel):
     pdf_ignored: bool
     log_ignored: bool
     pdf_sniff: PdfSniffReport | None = None
+    expected_semantic_anchors: int | None = None
 
 
 class AuthorityUnavailableReport(BaseModel):
@@ -247,6 +248,39 @@ def _selected_projects(
     )
 
 
+def _check_pdf_semantic_anchors(
+    project_id: str, document: fitz.Document, source: Path
+) -> tuple[int, list[str]]:
+    if not source.is_file():
+        return 0, [f"{project_id}: missing generated anchor source {source}"]
+    try:
+        anchors = semantic_anchors(source.read_text(encoding="utf-8"))
+    except (OSError, UnicodeError) as error:
+        return 0, [f"{project_id}: unreadable generated anchor source {source}: {error}"]
+    expected = set(anchors)
+    if not expected:
+        return 0, [f"{project_id}: generated anchor source declares no semantic destinations"]
+    failures: list[str] = []
+    if len(expected) != len(anchors):
+        failures.append(f"{project_id}: generated anchor source repeats semantic destinations")
+    actual = document.resolve_names()
+    missing = sorted(expected - actual.keys())
+    if missing:
+        failures.append(
+            f"{project_id}: PDF is missing {len(missing)} of {len(expected)} semantic "
+            f"destinations (first: {', '.join(missing[:5])})"
+        )
+    invalid = sorted(
+        name for name in expected & actual.keys() if not 0 <= actual[name]["page"] < len(document)
+    )
+    if invalid:
+        failures.append(
+            f"{project_id}: {len(invalid)} semantic destinations do not resolve to PDF pages "
+            f"(first: {', '.join(invalid[:5])})"
+        )
+    return len(expected), failures
+
+
 def _inspect_project(
     repo_root: Path,
     project: ReleaseProject,
@@ -260,13 +294,22 @@ def _inspect_project(
     pages: int | None = None
     failures: list[str] = []
     pdf_sniff: PdfSniffReport | None = None
+    anchor_source = (
+        root / project.semantic_anchor_source if project.semantic_anchor_source else None
+    )
+    expected_anchors = None
     if pdf.is_file():
         with fitz.open(pdf) as document:
             pages = len(document)
+            if anchor_source is not None:
+                expected_anchors, anchor_failures = _check_pdf_semantic_anchors(
+                    project.id, document, anchor_source
+                )
+                failures.extend(anchor_failures)
         if project.expected_pages is not None and pages != project.expected_pages:
             failures.append(f"{project.id}: expected {project.expected_pages} pages, got {pages}")
         if project.check_pdf_sniff:
-            generated_tex = root / "output" / "semantic" / "reflowable.tex"
+            generated_tex = anchor_source or root / "output" / "semantic" / "reflowable.tex"
             pdf_sniff = sniff_hla_pdf(
                 pdf,
                 source_tex=generated_tex if generated_tex.is_file() else None,
@@ -299,6 +342,7 @@ def _inspect_project(
         pdf_ignored=pdf_ignored,
         log_ignored=log_ignored,
         pdf_sniff=pdf_sniff,
+        expected_semantic_anchors=expected_anchors,
     )
     return report, failures
 

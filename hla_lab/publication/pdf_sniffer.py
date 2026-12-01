@@ -170,6 +170,13 @@ def _has_code_like_span(text: str) -> bool:
 
 _URL_SPAN = re.compile(r"https?://[^\s<>]+", re.IGNORECASE)
 _ANCHOR = re.compile(r"\\hypertarget\{([^{}]+)\}\{\}")
+
+
+def semantic_anchors(source_tex: str) -> list[str]:
+    """Read explicit semantic destinations in generated publication TeX."""
+    return _ANCHOR.findall(source_tex)
+
+
 _LOG_ERRORS = (
     (
         "invalid-tex-character",
@@ -565,7 +572,7 @@ def sniff_pdf(
                 )
             )
         else:
-            anchors = _ANCHOR.findall(source_tex.read_text(encoding="utf-8", errors="replace"))
+            anchors = semantic_anchors(source_tex.read_text(encoding="utf-8", errors="replace"))
             duplicates = sorted(
                 (target, count) for target, count in Counter(anchors).items() if count > 1
             )

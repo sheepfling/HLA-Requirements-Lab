@@ -32,12 +32,19 @@ class ReleaseCheckIntegrationTests(unittest.TestCase):
         self.assertEqual([item.id for item in sniffed], ["hla-semantic-derivative-2025"])
         self.assertTrue(sniffed[0].pdf_sniff.passed)
         self.assertEqual(
-            {item.id: item.pages for item in report.projects},
+            {item.id: item.pages for item in report.projects if item.expected_pages is not None},
             {
                 str(item["id"]): item["expected_pages"]
                 for item in json.loads(manifest_path.read_text(encoding="utf-8"))["projects"]
+                if "expected_pages" in item
             },
         )
+        derivatives = [item for item in report.projects if item.kind == "derivative"]
+        self.assertEqual(len(derivatives), 4)
+        for item in derivatives:
+            with self.subTest(project=item.id):
+                self.assertIsNone(item.expected_pages)
+                self.assertGreater(item.expected_semantic_anchors or 0, 0)
 
     def test_omt_navigation_matches_the_built_lab_compilation(self) -> None:
         project = REPO_ROOT / "topics" / "ieee" / "hla-1516.2-2025"

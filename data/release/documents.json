@@ -142,8 +142,8 @@
       "root": "topics/ieee/hla-semantic-derivative-2010",
       "pdf": "dist/hla-semantic-derivative-2010.pdf",
       "log": "build/main.log",
-      "expected_pages": 857,
       "kind": "derivative",
+      "semantic_anchor_source": "output/semantic/reflowable.tex",
       "build": {
         "strategy": "semantic-derivative",
         "graph_metadata": "topics/ieee/hla-semantic-derivative-2010/semantic/corpus.json"
@@ -155,8 +155,8 @@
       "root": "topics/ieee/hla-semantic-derivative-2025",
       "pdf": "dist/hla-semantic-derivative-2025.pdf",
       "log": "build/main.log",
-      "expected_pages": 815,
       "kind": "derivative",
+      "semantic_anchor_source": "output/semantic/reflowable.tex",
       "check_pdf_sniff": true,
       "build": {
         "strategy": "semantic-derivative",
@@ -169,8 +169,8 @@
       "root": "topics/ieee/hla-rti-compliance-2025",
       "pdf": "dist/hla-rti-compliance-requirements-2025.pdf",
       "log": "build/main.log",
-      "expected_pages": 880,
       "kind": "derivative",
+      "semantic_anchor_source": "output/compliance/compliance-requirements.tex",
       "build": {
         "strategy": "compliance",
         "graph_metadata": "topics/ieee/hla-semantic-derivative-2025/semantic/corpus.json"
@@ -182,8 +182,8 @@
       "root": "topics/ieee/hla-rti-compliance-2010",
       "pdf": "dist/hla-rti-compliance-requirements-2010.pdf",
       "log": "build/main.log",
-      "expected_pages": 742,
       "kind": "derivative",
+      "semantic_anchor_source": "output/compliance/compliance-requirements.tex",
       "build": {
         "strategy": "compliance",
         "graph_metadata": "topics/ieee/hla-semantic-derivative-2010/semantic/corpus.json"

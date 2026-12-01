@@ -68,6 +68,7 @@ class ReleaseProject(BaseModel):
     expected_pages: Annotated[int | None, Field(ge=1)] = None
     kind: Annotated[str, Field(min_length=1)]
     check_pdf_sniff: bool = False
+    semantic_anchor_source: Annotated[str | None, Field(min_length=1)] = None
     build: BuildSettings | None = None
 
 
