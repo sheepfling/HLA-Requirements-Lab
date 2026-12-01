@@ -958,7 +958,8 @@
         "req-aa9ab04998e6"
       ],
       "element_ids": [
-        "content-clauses-08-time-management-tex-paragraph-0001"
+        "content-clauses-08-time-management-tex-paragraph-0001",
+        "content-clauses-08-time-management-tex-prose-overview"
       ],
       "source": {
         "path": "clauses/08-time-management.tex",

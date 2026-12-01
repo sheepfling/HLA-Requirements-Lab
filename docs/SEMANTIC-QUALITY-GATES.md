@@ -76,8 +76,13 @@ python -m unittest tests.test_semantic_quality_gates tests.test_style_profile_co
 python -m unittest tests.integration.test_release_check
 ```
 
-The PDF build and rendered-page checks remain release-level gates because they
-depend on the local TeX runtime and page geometry.
+The PDF build and rendered-page checks remain release-level gates. Faithful
+reconstructions retain exact page counts. Hierarchy and compliance publications
+report their page counts, but may reflow across TeX environments. For these
+publications, the release gate requires a nonempty generated TeX destination
+inventory with no duplicate IDs, and verifies that each named destination
+resolves to a page in the PDF. Run the build before checking: the destination
+audit compares the PDF with its generated TeX, not with the original standard.
 
 ## 2010 closure and edition-specific counts
 

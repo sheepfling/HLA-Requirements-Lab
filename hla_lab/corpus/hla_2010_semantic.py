@@ -822,18 +822,38 @@ def _notes(root: Path, files: tuple[Path, ...]) -> tuple[Note, ...]:
     return tuple(records)
 
 
+_TABLE_TOKEN = re.compile(
+    r"\\\\|\\%|%[^\n]*|\\(begin|end)\{(tabular\*?|tabularx|longtable|hlatable|momtabletypeset)\}"
+)
+
+
+def _table_boundaries(text: str) -> list[tuple[re.Match[str], re.Match[str]]]:
+    """Match exact table environments, preserving opener order for stable IDs."""
+    active: list[re.Match[str]] = []
+    closed: list[tuple[re.Match[str], re.Match[str]]] = []
+    for marker in _TABLE_TOKEN.finditer(text):
+        action, name = marker.groups()
+        if action == "begin":
+            active.append(marker)
+        elif action == "end":
+            if not active or active[-1][2] != name:
+                line = text.count("\n", 0, marker.start()) + 1
+                raise ValueError(f"Unexpected end of {name} at line {line}")
+            closed.append((active.pop(), marker))
+    if active:
+        opener = active[-1]
+        line = text.count("\n", 0, opener.start()) + 1
+        raise ValueError(f"Unclosed {opener[2]} at line {line}")
+    return sorted(closed, key=lambda pair: pair[0].start())
+
+
 def _tables(root: Path, files: tuple[Path, ...]) -> tuple[Table, ...]:
     records: list[Table] = []
     for path in files:
         text = path.read_text(encoding="utf-8")
-        for ordinal, match in enumerate(
-            re.finditer(r"\\begin\{(?:tabular|longtable|hlatable|momtabletypeset)", text), start=1
-        ):
-            end_marker = re.search(
-                r"\\end\{(?:tabular|longtable|hlatable|momtabletypeset)\}", text[match.end() :]
-            )
-            end = match.end() + end_marker.end() if end_marker else len(text)
-            body = text[match.end() : end]
+        for ordinal, (match, end_marker) in enumerate(_table_boundaries(text), start=1):
+            end = end_marker.end()
+            body = text[match.end() : end_marker.start()]
             table_id = f"table-{slugify(path.relative_to(root).as_posix())}-{ordinal}"
             cells: list[TableCell] = []
             rows = re.split(r"\\\\", body)

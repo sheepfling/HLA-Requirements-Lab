@@ -502,6 +502,21 @@
       "sequence": 1
     },
     {
+      "id": "content-clauses-clause04-omt-components-datatypes-notes-tex-prose-column-name",
+      "kind": "paragraph",
+      "text": "The first column (Name) shall identify the name of the basic data representation. Basic data representation names shall adhere to HLA naming conventions (see 3.3.1).",
+      "clause_id": "clause-4.1.3",
+      "block_id": "content-clauses-clause04-omt-components-datatypes-notes-tex",
+      "parent_id": null,
+      "record_ids": [],
+      "source": {
+        "path": "clauses/clause04_omt_components_datatypes_notes.tex",
+        "line": 78,
+        "end_line": 78
+      },
+      "sequence": 2
+    },
+    {
       "id": "content-clauses-clause04-omt-components-notes-continuation-tex-paragraph-0001",
       "kind": "paragraph",
       "text": "The first column (Label) shall contain a label for every notes pointer referenced in the object model. Labels shall adhere to HLA naming conventions (see 3.3.1). The second column (Semantics) shall contain the explanatory text that constitutes the note. A Uniform Resource Locator (URL) may be provided as a pointer to the desired content. Inclusion Criteria FOMs and SOMs describing all federations and federates, and relevant FOM modules and SOM modules used to formulate such FOMs and SOMs may include notes wherever such annotation improves the clarity and understandability of the object model. Example Table 39 provides an example of the use of the notes feature. Table 5 and Table 9 contain references to these notes. Table 39---Notes table example 7.859.0 5pt 1.11 |C58pt|Y| Label & Semantics \\\\ Note1 & http://www.seasonalfoods.com/lobster \\\\ Note2 & For most general-purpose restaurant simulations, this is Subscribe only. \\\\ Note3 & Merit raises are not provided according to any regular time interval; they are provided on a supervisor's recommendation based on evidence of exceptional effort and performance. \\\\ Note4 & Years of service are a factor in any merit raise. This value is only changed on the anniversary of the employee's hire. \\\\ Note5 & These dimensions were reused from the ``Tommy's Place'' SOM. \\\\",

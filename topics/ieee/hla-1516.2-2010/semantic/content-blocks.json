@@ -511,7 +511,8 @@
         "req-ff49f74a1a00"
       ],
       "element_ids": [
-        "content-clauses-clause04-omt-components-datatypes-notes-tex-paragraph-0001"
+        "content-clauses-clause04-omt-components-datatypes-notes-tex-paragraph-0001",
+        "content-clauses-clause04-omt-components-datatypes-notes-tex-prose-column-name"
       ],
       "source": {
         "path": "clauses/clause04_omt_components_datatypes_notes.tex",
