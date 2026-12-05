@@ -75,29 +75,42 @@ def _unwrap_commands(value: str, names: Sequence[str], count: int, body_index: i
 
 def _unwrap_layout_text_commands(value: str, source: LatexSourceProfile) -> str:
     """Unwrap positioned text blocks and their layout-only percent markers."""
-    replacements: list[tuple[int, int, str]] = []
-    for command, argument_count in source.layout_text_block_commands:
-        pattern = re.compile(rf"\\{re.escape(command)}\b")
-        for match in pattern.finditer(value):
+    arities = dict(source.layout_text_block_commands)
+    if not arities:
+        return value
+    commands = "|".join(map(re.escape, arities))
+    pattern = re.compile(rf"\\({commands})\b")
+    parts: list[str] = []
+    pending = [(value, 0)]
+    while pending:
+        text, cursor = pending.pop()
+        prefix_start = cursor
+        while match := pattern.search(text, cursor):
             try:
-                parsed = _arguments(value, match.end(), argument_count)
+                parsed = _arguments(text, match.end(), arities[match[1]])
             except ValueError:
-                # Callers can pass an excerpt ending in the middle of a layout
-                # macro; skip that incomplete event and keep scanning.
-                continue
+                # An excerpt can end inside an argument. Leave the incomplete
+                # macro intact but continue looking for complete commands.
+                parsed = None
             if parsed is None:
+                cursor = match.end()
                 continue
             args, end = parsed
             body = args[-1]
-            # Layout blocks commonly use ``{%`` and a trailing ``%}`` to
-            # suppress TeX whitespace. When callers flatten the source lines,
-            # those markers look like a comment that hides the whole sentence.
+            # Layout blocks commonly use sentinel comments to suppress TeX
+            # whitespace. Strip those markers, not escaped percent signs.
             body = re.sub(r"^\s*%(?!\\)", "", body, count=1)
             body = re.sub(r"(?<!\\)%\s*$", "", body, count=1)
-            replacements.append((match.start(), end, body))
-    for start, end, replacement in reversed(replacements):
-        value = value[:start] + replacement + value[end:]
-    return value
+            parts.append(text[prefix_start : match.start()])
+            # A complete outer call owns its span. Rescan only its retained
+            # argument, so nested calls cannot cross its closing delimiter or
+            # leak out of discarded arguments. Resume siblings in source order.
+            pending.append((text, end))
+            pending.append((body, 0))
+            break
+        else:
+            parts.append(text[prefix_start:])
+    return "".join(parts)
 
 
 def _latex_text(value: str, source: LatexSourceProfile | None = None) -> str:
