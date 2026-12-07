@@ -250,6 +250,12 @@ def main() -> None:
     parser.add_argument("--source", type=Path, required=True, help="Read-only known-issues.json")
     parser.add_argument("--output", type=Path, required=True, help="Local snapshot JSON path")
     args = parser.parse_args()
+    try:
+        output_is_source = args.source.samefile(args.output)
+    except FileNotFoundError:
+        output_is_source = False
+    if output_is_source:
+        parser.error("--output must not identify the source register")
     snapshot = build_snapshot(args.source)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(

@@ -110,6 +110,14 @@ Run the machine-enforced audit with:
 python -m hla_lab.traceability.requirement_closure --check --json
 ```
 
+For a stricter traceability diagnostic, run the same command with
+`--strict-source` and `HLA_LAB_ROOT` pointing to the checkout. It reports the
+source line ranges where the catalog does not cover the complete normalized
+statement. It accepts split or combined records in the same source region, but
+does not borrow a match from a disjoint range in the same file. This opt-in
+check is not the existing CI gate: reconcile stale line references and curated
+text differences against the source before requiring it for release.
+
 ## Current clean counts
 
 | Document         | Requirements | Transitions | Planned seams | API binding rows |

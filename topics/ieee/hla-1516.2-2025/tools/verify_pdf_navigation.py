@@ -6,7 +6,7 @@ import argparse
 import json
 import math
 from pathlib import Path
-from typing import Any
+from typing import Any, cast
 
 import pymupdf as fitz
 
@@ -43,7 +43,8 @@ def _link_matches(actual: dict[str, Any], actual_page: int, expected: dict[str, 
     }
     if actual_page != int(expected["source_page"]):
         return False
-    if kind_names.get(actual.get("kind")) != expected["type"]:
+    kind = actual.get("kind")
+    if not isinstance(kind, int) or kind_names.get(kind) != expected["type"]:
         return False
     if not _close_sequence(actual.get("from", ()), expected["rectangle"]):
         return False
@@ -91,17 +92,19 @@ def verify(pdf_path: Path, manifest_path: Path) -> dict[str, int]:
             raise ValueError("Page-label rules do not match the navigation manifest")
 
         expected_links = payload["links"]
-        links = [link for page in document for link in page.get_links()]
-        if len(links) != len(expected_links):
-            raise ValueError(
-                f"Link-count mismatch: PDF has {len(links)}, manifest expects {len(expected_links)}"
-            )
-
         actual_links = [
             (page_number, link)
-            for page_number, page in enumerate(document)
-            for link in page.get_links()
+            for page_number in range(document.page_count)
+            for link in document[page_number].get_links()
         ]
+        link_count = len(actual_links)
+        target_checks = payload.get("outline_text_checks", ())
+        # Marker-checked builds preserve native links as well as manifest overlays.
+        if not target_checks and link_count != len(expected_links):
+            raise ValueError(
+                f"Link-count mismatch: PDF has {link_count}, manifest expects {len(expected_links)}"
+            )
+
         for index, record in enumerate(expected_links):
             source_page = int(record["source_page"])
             if not 0 <= source_page < document.page_count:
@@ -131,7 +134,6 @@ def verify(pdf_path: Path, manifest_path: Path) -> dict[str, int]:
             raise ValueError("First PDF page is missing the Requirements Lab cover")
         if document[0].get_label() != "Front Cover":
             raise ValueError("First PDF page is missing the Front Cover page label")
-        target_checks = payload.get("outline_text_checks", ())
         if target_checks:
             for page_number, marker in target_checks:
                 if not 1 <= page_number <= document.page_count:
@@ -143,12 +145,14 @@ def verify(pdf_path: Path, manifest_path: Path) -> dict[str, int]:
                 page = document[index]
                 if page.get_label() != str(index + 1):
                     raise ValueError(f"Unexpected body page label on physical page {index + 1}")
-                lines = page.get_text().splitlines()
+                lines = cast(str, page.get_text()).splitlines()
                 if not lines or lines[-1].strip() != str(index + 1):
                     raise ValueError(f"Unexpected printed body page number on page {index + 1}")
         else:
             body_lines = [
-                line.strip() for line in document[12].get_text().splitlines() if line.strip()
+                line.strip()
+                for line in cast(str, document[12].get_text()).splitlines()
+                if line.strip()
             ]
             if not body_lines or body_lines[0] != "12":
                 raise ValueError("Physical page 13 is missing its printed footer number 12")
@@ -160,7 +164,7 @@ def verify(pdf_path: Path, manifest_path: Path) -> dict[str, int]:
             "pages": document.page_count,
             "outline_entries": len(outline),
             "page_label_rules": len(labels),
-            "links": len(links),
+            "links": link_count,
         }
 
 

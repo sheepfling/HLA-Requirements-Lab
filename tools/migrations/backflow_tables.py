@@ -219,7 +219,7 @@ def repair_table_5_records() -> None:
         "and leaving it without a direct type-20 binding."
     )
 
-    # Table 5 rows from pages 297–304 were exported as one candidate per
+    # Table 5 rows from pages 297-304 were exported as one candidate per
     # visually detected line. Rotated encodings wrap across several lines, so
     # those stable candidate IDs need reviewed semantic roles: one complete
     # parent row, followed by explicit field/enumerant facets or a pagination
@@ -243,21 +243,21 @@ def repair_table_5_records() -> None:
             297,
             9,
             "FederationAttributes field HLARTIversion:String",
-            'HLARTIversion:String is a field of FederationAttributes; the printed example is '
+            "HLARTIversion:String is a field of FederationAttributes; the printed example is "
             '"HLARTIversion": "FooBar1.0". It is not a separate Table 5 type.',
         ),
         (
             297,
             10,
             "FederationAttributes field HLAMIMDesignator:FOMDesignator",
-            'HLAMIMDesignator:FOMDesignator is a field of FederationAttributes; the printed '
+            "HLAMIMDesignator:FOMDesignator is a field of FederationAttributes; the printed "
             'example is "HLAMIMDesignator": "". It is not a separate Table 5 type.',
         ),
         (
             297,
             11,
             "FederationAttributes field HLAFOMmoduleDesignatorList:FomDesignatorSet",
-            'HLAFOMmoduleDesignatorList:FomDesignatorSet is a field of FederationAttributes; '
+            "HLAFOMmoduleDesignatorList:FomDesignatorSet is a field of FederationAttributes; "
             'the printed example contains "http://www.sisostds.org/RPR.fom" and '
             '"/foms/DogFightExtensions.xml". It is not a separate Table 5 type.',
         ),
@@ -265,15 +265,15 @@ def repair_table_5_records() -> None:
             297,
             12,
             "FederationAttributes field HLAtimeImplementationName:String",
-            'HLAtimeImplementationName:String is a field of FederationAttributes; the printed '
+            "HLAtimeImplementationName:String is a field of FederationAttributes; the printed "
             'example is "HLAtimeImplementationName": "HLAfloat64Time". It is not a separate '
-            'Table 5 type.',
+            "Table 5 type.",
         ),
         (
             297,
             13,
             "FederationAttributes field HLAautoProvide:Boolean",
-            'HLAautoProvide:Boolean is a field of FederationAttributes; the printed example is '
+            "HLAautoProvide:Boolean is a field of FederationAttributes; the printed example is "
             '"HLAautoProvide": true. It is not a separate Table 5 type.',
         ),
         (
@@ -289,17 +289,17 @@ def repair_table_5_records() -> None:
             297,
             15,
             "FederationExecutionInformation field federationExecutionName:string",
-            'federationExecutionName:string is a field of FederationExecutionInformation; '
+            "federationExecutionName:string is a field of FederationExecutionInformation; "
             'the printed example is "federationExecutionName": "Federation1". It is not a '
-            'separate Table 5 type.',
+            "separate Table 5 type.",
         ),
         (
             297,
             16,
             "FederationExecutionInformation field logicalTimeImplementationName:string",
-            'logicalTimeImplementationName:string is a field of FederationExecutionInformation; '
+            "logicalTimeImplementationName:string is a field of FederationExecutionInformation; "
             'the printed example is "logicalTimeImplementationName": "HLAfloat64Time". It is '
-            'not a separate Table 5 type.',
+            "not a separate Table 5 type.",
         ),
         (
             298,
@@ -313,14 +313,14 @@ def repair_table_5_records() -> None:
             298,
             3,
             "FederationExecutionMemberInformation field federateName:string",
-            'federateName:string is a field of FederationExecutionMemberInformation; the printed '
+            "federateName:string is a field of FederationExecutionMemberInformation; the printed "
             'example is "federateName": "Federate1". It is not a separate Table 5 type.',
         ),
         (
             298,
             4,
             "FederationExecutionMemberInformation field federateType:string",
-            'federateType:string is a field of FederationExecutionMemberInformation; the printed '
+            "federateType:string is a field of FederationExecutionMemberInformation; the printed "
             'example is "federateType": "Logger". It is not a separate Table 5 type.',
         ),
         (
@@ -360,14 +360,14 @@ def repair_table_5_records() -> None:
             298,
             10,
             "HLAargument field HLAargumentName:String",
-            'HLAargumentName:String is a field of HLAargument; the page-298 example is '
+            "HLAargumentName:String is a field of HLAargument; the page-298 example is "
             '"HLAargumentName": "UserSuppliedTag". It is not a separate Table 5 type.',
         ),
         (
             298,
             11,
             "HLAargument field HLAargumentValue:String",
-            'HLAargumentValue:String is a field of HLAargument; the page-298 example is '
+            "HLAargumentValue:String is a field of HLAargument; the page-298 example is "
             '"HLAargumentValue": "xFDcMa". It is not a separate Table 5 type.',
         ),
         (
@@ -382,7 +382,7 @@ def repair_table_5_records() -> None:
             298,
             13,
             "HLAreturnedArgument field HLAargumentValue:String",
-            'HLAargumentValue:String is a field of HLAreturnedArgument; the page-298 example is '
+            "HLAargumentValue:String is a field of HLAreturnedArgument; the page-298 example is "
             '"HLAargumentValue": "InteractionClassHandle<201>". It is not a separate Table 5 '
             "type.",
         ),
@@ -398,7 +398,7 @@ def repair_table_5_records() -> None:
             298,
             20,
             "MessageRetractionReturn field handle:MessageRetractionHandle",
-            'handle:MessageRetractionHandle is a field of MessageRetractionReturn; the printed '
+            "handle:MessageRetractionHandle is a field of MessageRetractionReturn; the printed "
             'example is "handle": "MessageRetractionHandle<2345>". It is not a separate '
             "Table 5 type.",
         ),
@@ -481,8 +481,7 @@ def repair_table_5_records() -> None:
             300,
             11,
             "ServiceGroup enumerant DECLARATION_MANAGEMENT",
-            "DECLARATION_MANAGEMENT is an enumerant of ServiceGroup, not a separate Table 5 "
-            "type.",
+            "DECLARATION_MANAGEMENT is an enumerant of ServiceGroup, not a separate Table 5 type.",
         ),
         (
             300,
@@ -543,8 +542,8 @@ def repair_table_5_records() -> None:
             "HLAreturnedArgument:ReturnArgument, HLAservice:String, "
             "HLAsuppliedArguments:SuppliedArgumentList, HLAsuccessIndicator:Boolean, "
             "HLAexception:String>. The encoding spells this field HLAservce, while the same-row "
-        "example uses HLAservice; use HLAservice as the semantic field name and preserve the "
-        "encoding typo in the source-anomaly ledger. The example continues on page 302.",
+            "example uses HLAservice; use HLAservice as the semantic field name and preserve the "
+            "encoding typo in the source-anomaly ledger. The example continues on page 302.",
         ),
         (
             301,
@@ -912,7 +911,10 @@ def repair_table_5_records() -> None:
                 "The ServiceReportRecord has one semantic HLAservice field. HLAservce is a "
                 "source spelling anomaly, not a second field or API member."
             ),
-            evidence_refs=("content-15161-page-301", "data/hla-backflow-2026-11-23.json#RL-407 upstream_record"),
+            evidence_refs=(
+                "content-15161-page-301",
+                "data/hla-backflow-2026-11-23.json#RL-407 upstream_record",
+            ),
         ),
     )
     # Reconcile by stable source ID, not just append-if-absent. These entries
@@ -920,10 +922,9 @@ def repair_table_5_records() -> None:
     # leaving them in place would make the migration appear successful while
     # preserving the very ambiguity this migration is meant to close.
     replacements = {item.source_id: item for item in anomaly_records}
-    updated = tuple(
-        replacements.pop(item.source_id, item)
-        for item in ledger.entries
-    ) + tuple(replacements.values())
+    updated = tuple(replacements.pop(item.source_id, item) for item in ledger.entries) + tuple(
+        replacements.values()
+    )
     reviewed_ledger = SourceAnomalyLedger(
         schema_version=ledger.schema_version,
         document_id=ledger.document_id,

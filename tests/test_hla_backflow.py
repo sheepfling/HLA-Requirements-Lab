@@ -44,9 +44,7 @@ class HlaBackflowTests(unittest.TestCase):
         page_records = [item for item in requirements if "page-216" in item["id"]]
         self.assertTrue(page_records)
         self.assertTrue(all(item["clause_id"].startswith("clause-9") for item in page_records))
-        self.assertTrue(
-            all(item["source"]["path"] == new_path for item in page_records)
-        )
+        self.assertTrue(all(item["source"]["path"] == new_path for item in page_records))
         self.assertTrue((document / new_path).is_file())
         self.assertFalse((document / old_path).exists())
         loaded = load_document_model(document, HLA_SOURCE)
@@ -55,7 +53,9 @@ class HlaBackflowTests(unittest.TestCase):
             "requirement-candidate-content-clauses-08-time-management-page-216-l129-40",
             loaded_ids,
         )
-        self.assertFalse(any("09-data-distribution-management-page-216" in item for item in loaded_ids))
+        self.assertFalse(
+            any("09-data-distribution-management-page-216" in item for item in loaded_ids)
+        )
         for name, collection in (
             ("content-blocks.json", "content_blocks"),
             ("content-elements.json", "content_elements"),
@@ -75,8 +75,7 @@ class HlaBackflowTests(unittest.TestCase):
     def test_page_225_allow_relaxed_ddm_candidate_has_complete_sentence_and_owner(self) -> None:
         requirements = _read("requirements.json")["requirements"]
         record_id = (
-            "requirement-candidate-content-clauses-09-data-distribution-management-"
-            "page-225-l120-37"
+            "requirement-candidate-content-clauses-09-data-distribution-management-page-225-l120-37"
         )
         record = next(item for item in requirements if item["id"] == record_id)
         self.assertEqual(
@@ -89,10 +88,9 @@ class HlaBackflowTests(unittest.TestCase):
 
     def test_federate_protocol_argument_rules_retain_applicability(self) -> None:
         requirements = json.loads(
-            (
-                ROOT
-                / "topics/ieee/hla-1516.1-2025/semantic/requirements.json"
-            ).read_text(encoding="utf-8")
+            (ROOT / "topics/ieee/hla-1516.1-2025/semantic/requirements.json").read_text(
+                encoding="utf-8"
+            )
         )["requirements"]
         ids = {
             "requirement-candidate-content-clauses-12-programming-language-mappings-"
@@ -122,10 +120,11 @@ class HlaBackflowTests(unittest.TestCase):
 
     def test_transport_layer_lead_in_is_context_not_an_independent_requirement(self) -> None:
         record_id = (
-            "requirement-candidate-content-clauses-12-programming-language-mappings-"
-            "page-411-l14-4"
+            "requirement-candidate-content-clauses-12-programming-language-mappings-page-411-l14-4"
         )
-        record = next(item for item in _read("requirements.json")["requirements"] if item["id"] == record_id)
+        record = next(
+            item for item in _read("requirements.json")["requirements"] if item["id"] == record_id
+        )
         self.assertEqual(record["coverage_kind"], "not-applicable")
         self.assertEqual(record["api_surface_scope"], "not-applicable")
         self.assertIn("no independent behavior", record["coverage_note"])
@@ -703,7 +702,9 @@ class HlaBackflowTests(unittest.TestCase):
         record = requirements[requirement_id]
         self.assertIn("The user-supplied tag argument", record["statement"])
         self.assertIn("Send Interaction With Regions", record["statement"])
-        self.assertIn("all corresponding Receive Interaction service invocations", record["statement"])
+        self.assertIn(
+            "all corresponding Receive Interaction service invocations", record["statement"]
+        )
         self.assertEqual(record["source"]["line"], 80)
         self.assertEqual(record["source"]["end_line"], 87)
         bindings = [
@@ -715,10 +716,7 @@ class HlaBackflowTests(unittest.TestCase):
         self.assertTrue(all("receiveinteraction" in item["api_surface_id"] for item in bindings))
 
     def test_page_185_tso_continuation_uses_the_visible_817_bookmark(self) -> None:
-        blocks = {
-            item["id"]: item
-            for item in _read("content-blocks.json")["content_blocks"]
-        }
+        blocks = {item["id"]: item for item in _read("content-blocks.json")["content_blocks"]}
         layout = blocks["content-15161-page-185"]["layout_body"]
         self.assertIn(
             r"\HLAServiceBookmark{8.1.7}{2}{Putting it all together}",
@@ -766,7 +764,6 @@ class HlaBackflowTests(unittest.TestCase):
     def test_support_service_clause_and_api_ownership_follow_visible_headings(self) -> None:
         document_root = ROOT / "topics/ieee/hla-1516.1-2025"
         model = load_document_model(document_root, HLA_SOURCE)
-        requirements_by_id = {item.id: item for item in model.requirements}
         candidates_by_path: dict[str, list[Requirement]] = {}
         for candidate in _load_requirement_candidates(document_root, HLA_SOURCE):
             if candidate.id.startswith(
@@ -795,8 +792,7 @@ class HlaBackflowTests(unittest.TestCase):
                 candidate
                 for candidate in candidates_by_path.get(requirement.source.path, ())
                 if candidate.source.line <= requirement_end
-                and (candidate.source.end_line or candidate.source.line)
-                >= requirement.source.line
+                and (candidate.source.end_line or candidate.source.line) >= requirement.source.line
             ]
             with self.subTest(requirement=requirement.id):
                 self.assertTrue(matching_candidates)
@@ -1188,9 +1184,7 @@ class HlaBackflowTests(unittest.TestCase):
         )
 
     def test_2026_table_5_backflow_rows_are_complete_and_source_addressable(self) -> None:
-        requirements = {
-            item["id"]: item for item in _read("requirements.json")["requirements"]
-        }
+        requirements = {item["id"]: item for item in _read("requirements.json")["requirements"]}
         expected = {
             "p297-r008": (
                 "FederationAttributes",
@@ -1340,9 +1334,8 @@ class HlaBackflowTests(unittest.TestCase):
                     "not a separate Table 5 type" in record["statement"]
                     or "not separate Table 5 types" in record["statement"]
                     or "not a separate Table 5 enumerant" in record["statement"]
-                    or "does not define a separate Table 5 type or requirement" in record[
-                        "statement"
-                    ]
+                    or "does not define a separate Table 5 type or requirement"
+                    in record["statement"]
                     or "not a separate Table 5 type or requirement" in record["statement"]
                     or "not an independent Table 5 type" in record["statement"],
                     record["statement"],
@@ -1350,8 +1343,7 @@ class HlaBackflowTests(unittest.TestCase):
 
     def test_table_5_source_anomalies_have_explicit_semantic_mappings(self) -> None:
         anomalies = {
-            item["source_id"]: item
-            for item in _read("source-anomaly-ledger.json")["entries"]
+            item["source_id"]: item for item in _read("source-anomaly-ledger.json")["entries"]
         }
         expected = {
             "hla15161-table-5-hlaargument-example-type-codes": (

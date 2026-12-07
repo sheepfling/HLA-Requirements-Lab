@@ -29,6 +29,28 @@ class PdfSnifferTests(unittest.TestCase):
         document.close()
         return path
 
+    def test_text_and_link_bounds_on_rotated_cropped_pages(self) -> None:
+        for rotation in (0, 90, 180, 270):
+            with self.subTest(rotation=rotation), tempfile.TemporaryDirectory() as temporary:
+                path = Path(temporary) / "rotated.pdf"
+                with pymupdf.open() as document:
+                    page = document.new_page(width=500, height=280)
+                    page.set_cropbox(pymupdf.Rect(25, 15, 475, 265))
+                    page.insert_text((325, 80), "Valid link")
+                    page.insert_link(
+                        {
+                            "kind": pymupdf.LINK_URI,
+                            "from": pymupdf.Rect(320, 66, 390, 84),
+                            "uri": "https://example.org/",
+                        }
+                    )
+                    page.set_rotation(rotation)
+                    document.save(path)
+
+                report = sniff_pdf(path)
+                self.assertEqual(report.links, 1)
+                self.assertTrue(report.passed, report.findings)
+
     def test_visible_tex_command_is_an_error(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
             report = sniff_pdf(self._pdf(Path(temporary), r"A visible \ldots command"))

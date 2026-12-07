@@ -38,7 +38,7 @@ def _repath(source: SourceRef, replacements: dict[str, str]) -> SourceRef:
 def repair_programming_language_source_paths(
     workspace_root: Path | None = None,
 ) -> tuple[str, ...]:
-    """Relabel source pages 353–393 as Clause 12 while retaining record IDs."""
+    """Relabel source pages 353-393 as Clause 12 while retaining record IDs."""
     semantic = semantic_root(workspace_root)
     document_root = semantic.parent
     adapter_dir = document_root / "content/clauses"
@@ -57,7 +57,10 @@ def repair_programming_language_source_paths(
     for old_relative, new_relative in replacements.items():
         old_path = document_root / old_relative
         new_path = document_root / new_relative
-        if old_path.parent.resolve() != adapter_dir_resolved or new_path.parent.resolve() != adapter_dir_resolved:
+        if (
+            old_path.parent.resolve() != adapter_dir_resolved
+            or new_path.parent.resolve() != adapter_dir_resolved
+        ):
             raise ValueError("source page adapter path escaped the clauses directory")
         old_exists = old_path.is_file()
         new_exists = new_path.is_file()
@@ -71,9 +74,7 @@ def repair_programming_language_source_paths(
     blocks_path = semantic / "content-blocks.json"
     blocks = ContentBlockFile.model_validate_json(blocks_path.read_text(encoding="utf-8"))
     selected_blocks = {
-        item.source.path: item
-        for item in blocks.content_blocks
-        if item.source.path in source_paths
+        item.source.path: item for item in blocks.content_blocks if item.source.path in source_paths
     }
     selected_paths = set(selected_blocks)
     missing = {

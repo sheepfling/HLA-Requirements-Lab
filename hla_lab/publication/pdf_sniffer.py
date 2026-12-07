@@ -427,7 +427,10 @@ def sniff_pdf(
             _add_page_text_findings(page_text, page_number, findings, seen)
             for page_check in page_checks:
                 findings.extend(page_check(page, page_number, page_text))
+            # Extracted word boxes are unrotated; get_links() uses displayed
+            # coordinates. Keep the two bounds in their respective frames.
             bounds = page.rect
+            word_bounds = bounds * page.derotation_matrix
             outside_words = 0
             outside_example: str | None = None
             for word in cast(
@@ -436,10 +439,10 @@ def sniff_pdf(
             ):
                 x0, y0, x1, y1, token = word[:5]
                 if (
-                    x0 < bounds.x0 - 0.5
-                    or y0 < bounds.y0 - 0.5
-                    or x1 > bounds.x1 + 0.5
-                    or y1 > bounds.y1 + 0.5
+                    x0 < word_bounds.x0 - 0.5
+                    or y0 < word_bounds.y0 - 0.5
+                    or x1 > word_bounds.x1 + 0.5
+                    or y1 > word_bounds.y1 + 0.5
                 ):
                     outside_words += 1
                     outside_example = outside_example or token

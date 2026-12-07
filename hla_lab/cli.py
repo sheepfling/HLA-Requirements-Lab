@@ -181,11 +181,13 @@ def _map_command(args: argparse.Namespace) -> int:
                     else None
                 )
 
+            requirements = records["requirements"]
+            assert requirements is not None  # Required mapping records either load or raise.
             documents.append(
                 {
                     "document": document_entry_for_path(root, workspace).document_id,
                     "root": root.relative_to(workspace).as_posix(),
-                    "requirements": len(records["requirements"]),
+                    "requirements": len(requirements),
                     "requirement_links": len(records["links"])
                     if records["links"] is not None
                     else None,

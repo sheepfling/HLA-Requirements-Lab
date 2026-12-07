@@ -168,13 +168,7 @@ def repair_tar_tara_and_receive_tag_flows(
         lines = block.layout_body.splitlines()
         for line, witness in spans:
             if line > len(lines) or witness not in lines[line - 1]:
-                raise ValueError(
-                    f"source witness missing at page {page} line {line}: {witness}"
-                )
-
-    page_194 = block_by_id["content-15161-page-194"].layout_body.splitlines()
-    page_195 = block_by_id["content-15161-page-195"].layout_body.splitlines()
-    page_125 = block_by_id["content-15161-page-125"].layout_body.splitlines()
+                raise ValueError(f"source witness missing at page {page} line {line}: {witness}")
 
     _add_service_flow(
         requirements,

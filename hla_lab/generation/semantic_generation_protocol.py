@@ -83,7 +83,7 @@ def _protocol_registry_31_32(
     if header is None:
         return ["Name", "Description", "Default (s)"], []
     rows: list[list[str]] = []
-    for row_number, cells in sorted(by_row.items()):
+    for row_number in sorted(by_row):
         if row_number <= header:
             continue
         name = _protocol_cell(by_row, row_number, 0)
@@ -108,7 +108,7 @@ def _protocol_registry_33(
     if header is None:
         return ["Bytes", "Field", "Interpretation"], []
     rows = [
-        [_protocol_cell(by_row, row, 0), _protocol_cell(by_row, row, 1), _protocol_cell(by_row, row, 2)]
+        [_protocol_cell(by_row, row, column) for column in range(3)]
         for row in sorted(by_row)
         if row > header and any(_protocol_cell(by_row, row, column) for column in range(3))
     ]
@@ -153,7 +153,7 @@ def _protocol_registry_default(
         return headers, []
 
     rows: list[list[str]] = []
-    for row_number, cells in sorted(by_row.items()):
+    for row_number in sorted(by_row):
         if row_number <= header:
             continue
         byte_range = _protocol_cell(by_row, row_number, 0)

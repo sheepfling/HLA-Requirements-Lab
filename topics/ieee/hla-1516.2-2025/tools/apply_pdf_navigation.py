@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import argparse
 from pathlib import Path
-from typing import Annotated, Literal, TypeAlias
+from typing import Annotated, Literal, TypeAlias, cast
 
 import fitz
 from pydantic import BaseModel, ConfigDict, Field
@@ -119,7 +119,7 @@ def apply(input_pdf: Path, manifest_path: Path, output_pdf: Path) -> None:
         for page_number, marker in payload.outline_text_checks:
             if not 1 <= page_number <= document.page_count:
                 raise ValueError(f"Outline marker has invalid page {page_number}: {marker!r}")
-            text = " ".join(document[page_number - 1].get_text().casefold().split())
+            text = " ".join(cast(str, document[page_number - 1].get_text()).casefold().split())
             normalized_marker = " ".join(marker.casefold().split())
             if not normalized_marker or normalized_marker not in text:
                 raise ValueError(f"Outline marker not found on page {page_number}: {marker!r}")

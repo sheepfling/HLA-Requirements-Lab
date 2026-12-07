@@ -37,7 +37,7 @@ _CLAUSE_ONE_MARKER = re.compile(r"(?<![\w.])1\.\s+Overview\b", re.IGNORECASE)
 _INTERFACE_OVERVIEW_MARKER = re.compile(r"\bOverview\s+Scope\b", re.IGNORECASE)
 _SOURCE_FIGURE_CAPTION = re.compile(
     r"\bFigure\s+(?P<number>\d+)\s*(?:[\u2010-\u2015\u2212\ufffd-])\s*"
-    r"(?P<caption>[A-Za-z][A-Za-z0-9 ,()/.’'\-]{1,120}?)"
+    r"(?P<caption>[A-Za-z][A-Za-z0-9 ,()/.\u2019'\-]{1,120}?)"
     r"(?=\s+\d{1,3}\.\d{3}\b|"
     r"\s+hlafixedpage\b|$)",
     re.IGNORECASE,

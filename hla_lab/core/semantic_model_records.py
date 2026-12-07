@@ -65,7 +65,7 @@ from hla_lab.core.source_adapter import (
 
 def _record_id(prefix: str, root: Path, path: Path, text: str, offset: int, ordinal: int) -> str:
     relative = path.relative_to(root).with_suffix("").as_posix()
-    # Page adapters 353–393 were mislabeled as Clause 11 even though their
+    # Page adapters 353-393 were mislabeled as Clause 11 even though their
     # visible source headings belong to Clause 12.  Keep the published IDs
     # stable while correcting the source labels and adapter filenames.
     relative = re.sub(
@@ -234,7 +234,7 @@ def _split_fixed_heading_parts(
     Parsing only the first block loses the parent heading, allowing an earlier
     navigation bookmark to own the prose that follows.
     """
-    offset, args, _end_offset = fixed_events[index]
+    _offset, args, _end_offset = fixed_events[index]
     raw_value = args[-1]
     if r"\textbf" not in raw_value and r"\bfseries" not in args[3]:
         return None

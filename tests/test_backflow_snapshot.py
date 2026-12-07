@@ -4,6 +4,9 @@ from __future__ import annotations
 
 import ast
 import json
+import subprocess
+import sys
+import tempfile
 import unittest
 from collections import Counter
 from pathlib import Path
@@ -87,6 +90,47 @@ class BackflowSnapshotTests(unittest.TestCase):
                     _declared_test_methods(test_file),
                     reference,
                 )
+
+    def test_snapshot_cli_refuses_to_overwrite_the_source_or_its_aliases(self) -> None:
+        payload = json.loads(SNAPSHOT_PATH.read_text(encoding="utf-8"))
+        source_bytes = json.dumps(
+            {"issues": [item["upstream_record"] for item in payload["issues"]]}
+        ).encode()
+        module = "tools.migrations.snapshot_backflow_2026_11_23"
+
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            source = root / "source.json"
+            source.write_bytes(source_bytes)
+
+            def run(output: Path) -> subprocess.CompletedProcess[str]:
+                return subprocess.run(
+                    [sys.executable, "-m", module, "--source", source, "--output", output],
+                    cwd=ROOT,
+                    check=False,
+                    capture_output=True,
+                    text=True,
+                )
+
+            output = root / "snapshot.json"
+            result = run(output)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertEqual(len(json.loads(output.read_text(encoding="utf-8"))["issues"]), 63)
+            for kind in ("same", "hardlink", "symlink"):
+                with self.subTest(kind=kind):
+                    source.write_bytes(source_bytes)
+                    alias = source if kind == "same" else root / kind
+                    try:
+                        if kind == "hardlink":
+                            alias.hardlink_to(source)
+                        elif kind == "symlink":
+                            alias.symlink_to(source)
+                    except OSError:
+                        continue  # This volume or account cannot create this kind of alias.
+                    result = run(alias)
+                    self.assertNotEqual(result.returncode, 0)
+                    self.assertIn("must not identify the source register", result.stderr)
+                    self.assertEqual(source.read_bytes(), source_bytes)
 
 
 if __name__ == "__main__":

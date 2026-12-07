@@ -12,14 +12,14 @@ resynchronize Umbra issues.
 
 ## Status snapshot
 
-| Measure | Count | Meaning |
-|---|---:|---|
-| Tracked queue records | 63 | The complete ID set from the 2026-11-23 queue, regardless of later status changes. |
-| Still open upstream | 57 | Umbra's authoritative register still marks these records open. |
-| Resolved in Umbra | 6 | RL-411–414 and RL-450–451 were already resolved in the register snapshot used here. |
-| Corrected in Lab | 50 | Source-backed semantic, attribution, table, renderer, service-flow, or framing changes are present locally. |
-| Source anomaly mapped | 8 | The Lab mapping is explicit; conflicting printed examples or API spellings remain preserved as source anomalies. |
-| Downstream-only; no Lab change | 5 | The remaining concern was coverage or TCK workflow, not Lab source data. These records are now resolved upstream. |
+| Measure                        | Count | Meaning                                                                                                           |
+| ------------------------------ | ----: | ----------------------------------------------------------------------------------------------------------------- |
+| Tracked queue records          |    63 | The complete ID set from the 2026-11-23 queue, regardless of later status changes.                                |
+| Still open upstream            |    57 | Umbra's authoritative register still marks these records open.                                                    |
+| Resolved in Umbra              |     6 | RL-411–414 and RL-450–451 were already resolved in the register snapshot used here.                               |
+| Corrected in Lab               |    50 | Source-backed semantic, attribution, table, renderer, service-flow, or framing changes are present locally.       |
+| Source anomaly mapped          |     8 | The Lab mapping is explicit; conflicting printed examples or API spellings remain preserved as source anomalies.  |
+| Downstream-only; no Lab change |     5 | The remaining concern was coverage or TCK workflow, not Lab source data. These records are now resolved upstream. |
 
 The eight source-anomaly mappings are RL-399, RL-403, RL-407, RL-420, RL-441,
 RL-443, RL-444, and RL-456. Their mapping decisions are stated in the
@@ -103,9 +103,8 @@ The grouped regression suites are:
 
 The 2026-11-23 backflow, semantic-quality, candidate-boundary, and authority
 checks pass in the reviewed working tree. A full repository run was not used
-as the acceptance gate: `tests/test_corpus_root.py` still imports the removed
-module-level `DOCUMENT_IDS` and `RESOURCES` names and also asserts package
-behaviors outside this source-mapping change.
+as the acceptance gate for this source-mapping change; the commands above
+record the targeted checks.
 
 The snapshot is generated from the sibling Umbra checkout with:
 

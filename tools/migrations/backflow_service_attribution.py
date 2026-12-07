@@ -15,8 +15,8 @@ from hla_lab.core.hla_profile import HLA_SOURCE
 from hla_lab.core.semantic_model import (
     ApiSurfaceFile,
     Requirement,
-    RequirementFile,
     RequirementApiBindingFile,
+    RequirementFile,
     load_document_model,
 )
 from hla_lab.core.semantic_model_records import _load_requirement_candidates
@@ -36,7 +36,7 @@ def _write_model(path: Path, payload: object) -> None:
 
 
 def repair_service_attribution(workspace_root: Path | None = None) -> tuple[str, ...]:
-    """Apply source-derived service headings to persisted candidates on pp.258–285.
+    """Apply source-derived service headings to persisted candidates on pp.258-285.
 
     Candidate IDs and wording remain untouched. Only the clause owner and its
     derived semantic group are refreshed from the layout parser. API declaration

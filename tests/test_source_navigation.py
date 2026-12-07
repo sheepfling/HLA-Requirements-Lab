@@ -85,6 +85,95 @@ class SourceNavigationTests(unittest.TestCase):
             self.assertIn("Outline marker not found on page 1", result.stderr)
             self.assertFalse((root / "out.pdf").exists())
 
+    def test_lab_navigation_preserves_native_links_and_requires_declared_overlays(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            input_path = root / "input.pdf"
+            manifest_path = root / "navigation.json"
+            built_path = root / "built.pdf"
+            with pymupdf.open() as document:
+                document.new_page().insert_text((72, 72), "HLA Requirements Lab")
+                page = document.new_page()
+                page.insert_text((72, 72), "Body marker\n2")
+                page.insert_link(
+                    {
+                        "kind": pymupdf.LINK_URI,
+                        "from": pymupdf.Rect(70, 60, 130, 75),
+                        "uri": "https://example.org/native",
+                    }
+                )
+                document.new_page().insert_text((72, 72), "RAISING THE")
+                document.save(input_path)
+
+            overlay = {
+                "source_page": 1,
+                "source_kind": pymupdf.LINK_URI,
+                "type": "uri",
+                "rectangle": [145, 60, 200, 75],
+                "uri": "https://example.org/overlay",
+            }
+            manifest = {
+                "schema_version": 1,
+                "page_count": 3,
+                "outline": [[1, "Body", 2]],
+                "outline_text_checks": [[2, "Body marker"]],
+                "page_labels": [
+                    {"startpage": 0, "prefix": "Front Cover", "firstpagenum": 1},
+                    {"startpage": 1, "prefix": "", "firstpagenum": 2, "style": "D"},
+                    {"startpage": 2, "prefix": "Back Cover", "firstpagenum": 1},
+                ],
+                "links": [],
+            }
+
+            def verify() -> subprocess.CompletedProcess[str]:
+                return subprocess.run(
+                    [
+                        sys.executable,
+                        str(DOCUMENT_ROOT / "tools" / "verify_pdf_navigation.py"),
+                        str(built_path),
+                        "--manifest",
+                        str(manifest_path),
+                    ],
+                    capture_output=True,
+                    text=True,
+                    check=False,
+                )
+
+            manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+            subprocess.run(
+                [sys.executable, str(APPLY_NAVIGATION), input_path, manifest_path, built_path],
+                check=True,
+                capture_output=True,
+                text=True,
+            )
+            result = verify()
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertIn("1 links.", result.stdout)
+
+            manifest["outline_text_checks"] = []
+            manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+            result = verify()
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn("Link-count mismatch", result.stderr)
+
+            manifest["outline_text_checks"] = [[2, "Body marker"]]
+            manifest["links"] = [overlay]
+            manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+            result = verify()
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn("does not match the PDF", result.stderr)
+
+            built_path.unlink()
+            subprocess.run(
+                [sys.executable, str(APPLY_NAVIGATION), input_path, manifest_path, built_path],
+                check=True,
+                capture_output=True,
+                text=True,
+            )
+            result = verify()
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertIn("2 links.", result.stdout)
+
 
 if __name__ == "__main__":
     unittest.main()

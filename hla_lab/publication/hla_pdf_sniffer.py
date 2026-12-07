@@ -5,7 +5,7 @@ from __future__ import annotations
 import re
 from collections.abc import Iterable
 from pathlib import Path
-from typing import Any, cast
+from typing import Any, Literal, cast
 
 import pymupdf
 
@@ -19,7 +19,7 @@ from hla_lab.publication.pdf_sniffer import (
 __all__ = ["sniff_hla_pdf"]
 
 
-_HLA_TEXT_RULES: tuple[tuple[str, re.Pattern[str], str, str], ...] = (
+_HLA_TEXT_RULES: tuple[tuple[str, re.Pattern[str], Literal["error", "warning"], str], ...] = (
     (
         "renderer-placeholder",
         re.compile(r"@@hlabreak@@"),

@@ -58,6 +58,18 @@ _NORMATIVE_LAYOUT_ENVIRONMENT = re.compile(
     r"(?s)\\begin\{(?:tikzpicture|picture)\*?\}.*?"
     r"\\end\{(?:tikzpicture|picture)\*?\}"
 )
+_NORMATIVE_BOXED_DIAGRAM = re.compile(
+    r"(?m)^[ \t]*\\omtcaption\{[^{}\n]*\}[ \t]*\n"
+    r"(?:[ \t]*\\vspace\{[^{}\n]*\}[ \t]*\n)?"
+    r"[ \t]*\\noindent\\makebox\[[^\n]*\]\{%[^\n]*\n"
+    r"[ \t]*\\begin\{tikzpicture\}[^\n]*\n"
+    r"(?:(?![ \t]*\\end\{tikzpicture\})[^\n]*\n)*"
+    r"[ \t]*\\end\{tikzpicture\}%[^\n]*\n[ \t]*\}[ \t]*$"
+)
+_ANNEX_NUMBERED_LIST_RESUME = re.compile(
+    r"(?m)^\\newpage\n\\begingroup\n\\annexcbodyfont\n"
+    r"\\setlength\{\\parskip\}\{[^{}\n]*\}(?=\n\\begin\{enumerate\}\[start=)"
+)
 _NATIVE_FIGURE = re.compile(
     r"(?m)^\s*(?:\\stdnativefigure(?:\*?\[[^]]*\])?\s*)?"
     r"(?:\\input\s*\{)?figures/native/[^}\s]+(?:\})?\s*$"
@@ -491,11 +503,23 @@ def _mask_layout_source(text: str) -> str:
     def blank(match: re.Match[str]) -> str:
         return "".join("\n" if character == "\n" else " " for character in match.group(0))
 
-    masked = _NORMATIVE_LAYOUT_ENVIRONMENT.sub(blank, text)
+    # A caption and makebox around a diagram are layout too, but only
+    # when the whole wrapper matches. Keep ordinary TeX table content.
+    masked = _NORMATIVE_BOXED_DIAGRAM.sub(blank, text)
+    masked = _NORMATIVE_LAYOUT_ENVIRONMENT.sub(blank, masked)
+    masked = _ANNEX_NUMBERED_LIST_RESUME.sub(blank, masked)
     # Native figures are authored as layout calls, not normative prose.  A
     # complete source line may contain nested resize/input commands, so mask
     # the line rather than trying to balance every layout wrapper.
-    return re.sub(r"(?m)^.*figures/native/[^\n]*$", blank, masked)
+    masked = re.sub(r"(?m)^.*figures/native/[^\n]*$", blank, masked)
+    # Comment-terminated spacing assignments are layout-only. Mask the
+    # command and its comment before line-local prose normalization.
+    return re.sub(
+        r"(?m)^[ \t]*\{?\\setlength\s*\{\\(?:parskip|emergencystretch)\}"
+        r"\s*\{[^{}\n]*\}[ \t]*%[^\n]*$",
+        blank,
+        masked,
+    )
 
 
 @dataclass(slots=True)
@@ -595,7 +619,14 @@ def _list_item_text(raw: str, state: _ParagraphState) -> tuple[str, bool]:
 def _normative_paragraphs(text: str) -> tuple[tuple[tuple[int, str], ...], ...]:
     """Group prose lines without allowing layout artifacts to join sentences."""
     state = _ParagraphState(paragraphs=[], current=[])
+    numbered_page_starts = {
+        line_number(text, match.start()) for match in _ANNEX_NUMBERED_LIST_RESUME.finditer(text)
+    }
     for number, original in enumerate(_mask_layout_source(text).splitlines(), start=1):
+        if number in numbered_page_starts and not _current_is_incomplete(state):
+            # An explicit resumed enumeration starts new items. Other page
+            # breaks can still join prose that was split only for layout.
+            _flush_paragraph(state)
         raw, consumed = _table_line(number, original, state)
         if consumed:
             continue
