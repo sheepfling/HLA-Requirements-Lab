@@ -76,8 +76,13 @@ python -m unittest tests.test_semantic_quality_gates tests.test_style_profile_co
 python -m unittest tests.integration.test_release_check
 ```
 
-The PDF build and rendered-page checks remain release-level gates because they
-depend on the local TeX runtime and page geometry.
+The PDF build and rendered-page checks remain release-level gates. Faithful
+reconstructions retain exact page counts. Hierarchy and compliance publications
+report their page counts, but may reflow across TeX environments. For these
+publications, the release gate requires a nonempty generated TeX destination
+inventory with no duplicate IDs, and verifies that each named destination
+resolves to a page in the PDF. Run the build before checking: the destination
+audit compares the PDF with its generated TeX, not with the original standard.
 
 ## 2010 closure and edition-specific counts
 
@@ -104,6 +109,14 @@ Run the machine-enforced audit with:
 ```console
 python -m hla_lab.traceability.requirement_closure --check --json
 ```
+
+For a stricter traceability diagnostic, run the same command with
+`--strict-source` and `HLA_LAB_ROOT` pointing to the checkout. It reports the
+source line ranges where the catalog does not cover the complete normalized
+statement. It accepts split or combined records in the same source region, but
+does not borrow a match from a disjoint range in the same file. This opt-in
+check is not the existing CI gate: reconcile stale line references and curated
+text differences against the source before requiring it for release.
 
 ## Current clean counts
 

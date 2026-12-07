@@ -25,12 +25,12 @@
     },
     {
       "id": "req-04334b71afc5",
-      "title": "Normative statement at clauses/02-normative-references.tex:1",
-      "statement": "skip12pt% source technical paragraph rhythm for Clauses 2--3 The following referenced documents are indispensable for the application of this document (i.e., they must be understood and used, so each referenced document is cited in text and its relationship to this document is explained).",
+      "title": "Normative statement at clauses/02-normative-references.tex:5",
+      "statement": "The following referenced documents are indispensable for the application of this document (i.e., they must be understood and used, so each referenced document is cited in text and its relationship to this document is explained).",
       "kind": "detailed",
       "clause": "2",
       "clause_id": "clause-2",
-      "machine_statement": "skip12pt% source technical paragraph rhythm for Clauses 2--3 The following referenced documents are indispensable for the application of this document (i.e., they must be understood and used, so each referenced document is cited in text and its relationship to this document is explained).",
+      "machine_statement": "The following referenced documents are indispensable for the application of this document (i.e., they must be understood and used, so each referenced document is cited in text and its relationship to this document is explained).",
       "transition_ids": [],
       "coverage_kind": "cross-cutting",
       "coverage_note": "Source-derived normative statement retained at clause scope; no modeled state transition was asserted.",
@@ -41,7 +41,7 @@
       "semantic_group_id": "m2010.clause.2",
       "source": {
         "path": "clauses/02-normative-references.tex",
-        "line": 1,
+        "line": 5,
         "end_line": 5
       }
     },

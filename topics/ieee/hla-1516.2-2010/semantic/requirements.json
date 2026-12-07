@@ -3149,12 +3149,12 @@
     },
     {
       "id": "req-60a1b6c67a33",
-      "title": "Normative statement at clauses/clause04_omt_components_hierarchies.tex:219",
-      "statement": "Table 7---Interaction class structure table example [c]% Each class of simulation domain objects shall be characterized by a fixed set of attribute types.",
+      "title": "Normative statement at clauses/clause04_omt_components_hierarchies.tex:260",
+      "statement": "Each class of simulation domain objects shall be characterized by a fixed set of attribute types.",
       "kind": "detailed",
       "clause": "4.1.4",
       "clause_id": "clause-4.1.4",
-      "machine_statement": "Table 7---Interaction class structure table example [c]% Each class of simulation domain objects shall be characterized by a fixed set of attribute types.",
+      "machine_statement": "Each class of simulation domain objects shall be characterized by a fixed set of attribute types.",
       "transition_ids": [],
       "coverage_kind": "cross-cutting",
       "coverage_note": "Source-derived normative statement retained at clause scope; no modeled state transition was asserted.",
@@ -3165,7 +3165,7 @@
       "semantic_group_id": "req-e40b045be066",
       "source": {
         "path": "clauses/clause04_omt_components_hierarchies.tex",
-        "line": 219,
+        "line": 260,
         "end_line": 260
       }
     },
@@ -3743,12 +3743,12 @@
     },
     {
       "id": "req-ccb97a1947f6",
-      "title": "Normative statement at clauses/clause04_omt_components_datatypes_notes.tex:377",
-      "statement": "1em% For one-dimensional array datatypes that use one of the two predefined array encodings, the appropriate keyword ``HLAfixed Array'' or ``HLAvariable Array'' shall be entered in the Encoding column.",
+      "title": "Normative statement at clauses/clause04_omt_components_datatypes_notes.tex:378",
+      "statement": "For one-dimensional array datatypes that use one of the two predefined array encodings, the appropriate keyword ``HLAfixed Array'' or ``HLAvariable Array'' shall be entered in the Encoding column.",
       "kind": "detailed",
       "clause": "4.1.6",
       "clause_id": "clause-4.1.6",
-      "machine_statement": "1em% For one-dimensional array datatypes that use one of the two predefined array encodings, the appropriate keyword ``HLAfixed Array'' or ``HLAvariable Array'' shall be entered in the Encoding column.",
+      "machine_statement": "For one-dimensional array datatypes that use one of the two predefined array encodings, the appropriate keyword ``HLAfixed Array'' or ``HLAvariable Array'' shall be entered in the Encoding column.",
       "transition_ids": [],
       "coverage_kind": "cross-cutting",
       "coverage_note": "Source-derived normative statement retained at clause scope; no modeled state transition was asserted.",
@@ -3759,7 +3759,7 @@
       "semantic_group_id": "m2010.clause.4.2.2",
       "source": {
         "path": "clauses/clause04_omt_components_datatypes_notes.tex",
-        "line": 377,
+        "line": 378,
         "end_line": 378
       }
     },
@@ -4667,7 +4667,7 @@
     },
     {
       "id": "req-288faef4d5fa",
-      "title": "Normative statement at clauses/clause04_omt_components_datatypes_notes.tex:582",
+      "title": "Normative statement at clauses/clause04_omt_components_datatypes_notes.tex:584",
       "statement": "These predefined encoding definitions include a description of how each component in a constructed datatype shall be padded in order to ensure proper byte alignment of the component that follows it.",
       "kind": "detailed",
       "clause": "4.1.9",
@@ -4683,13 +4683,13 @@
       "semantic_group_id": "req-8355d9d9d415",
       "source": {
         "path": "clauses/clause04_omt_components_datatypes_notes.tex",
-        "line": 582,
-        "end_line": 582
+        "line": 584,
+        "end_line": 584
       }
     },
     {
       "id": "req-6d36c735059d",
-      "title": "Normative statement at clauses/clause04_omt_components_datatypes_notes.tex:582",
+      "title": "Normative statement at clauses/clause04_omt_components_datatypes_notes.tex:584",
       "statement": "The use of any of the predefined keywords HLAfixedArray, HLAvariableArray, HLAfixedRecord, or HLAvariantRecord to describe the encoding for a constructed datatype shall indicate adherence to these padding requirements.",
       "kind": "detailed",
       "clause": "4.1.9",
@@ -4705,13 +4705,13 @@
       "semantic_group_id": "m2010.clause.4.2.2",
       "source": {
         "path": "clauses/clause04_omt_components_datatypes_notes.tex",
-        "line": 582,
-        "end_line": 582
+        "line": 584,
+        "end_line": 584
       }
     },
     {
       "id": "req-6292a3176df7",
-      "title": "Normative statement at clauses/clause04_omt_components_datatypes_notes.tex:584",
+      "title": "Normative statement at clauses/clause04_omt_components_datatypes_notes.tex:586",
       "statement": "In general, padding bytes shall be added as necessary within a constructed type so that each component is properly aligned.",
       "kind": "detailed",
       "clause": "4.1.9",
@@ -4727,13 +4727,13 @@
       "semantic_group_id": "m2010.clause.4.2.2",
       "source": {
         "path": "clauses/clause04_omt_components_datatypes_notes.tex",
-        "line": 584,
-        "end_line": 584
+        "line": 586,
+        "end_line": 586
       }
     },
     {
       "id": "req-ca9cf6dbe952",
-      "title": "Normative statement at clauses/clause04_omt_components_datatypes_notes.tex:629",
+      "title": "Normative statement at clauses/clause04_omt_components_datatypes_notes.tex:631",
       "statement": "If these predefined encodings are used with any datatype whose size in bits is not an integer multiple of 8, padding bits shall be added to the datatype to increase its size in bits to the next integer multiple of 8.",
       "kind": "detailed",
       "clause": "4.1.9",
@@ -4749,13 +4749,13 @@
       "semantic_group_id": "m2010.clause.4.2.2",
       "source": {
         "path": "clauses/clause04_omt_components_datatypes_notes.tex",
-        "line": 629,
-        "end_line": 629
+        "line": 631,
+        "end_line": 631
       }
     },
     {
       "id": "req-4f7083361371",
-      "title": "Normative statement at clauses/clause04_omt_components_datatypes_notes.tex:631",
+      "title": "Normative statement at clauses/clause04_omt_components_datatypes_notes.tex:633",
       "statement": "10.8512.4 4.13.9.1 HLAfixedRecord The HLAfixedRecord encoding shall consist of the encoding of each component in sequence, in the order in which they are declared.",
       "kind": "detailed",
       "clause": "4.1.9",
@@ -4771,13 +4771,13 @@
       "semantic_group_id": "req-338805e464d1",
       "source": {
         "path": "clauses/clause04_omt_components_datatypes_notes.tex",
-        "line": 631,
-        "end_line": 632
+        "line": 633,
+        "end_line": 634
       }
     },
     {
       "id": "req-10cc13c3d0f3",
-      "title": "Normative statement at clauses/clause04_omt_components_datatypes_notes.tex:632",
+      "title": "Normative statement at clauses/clause04_omt_components_datatypes_notes.tex:634",
       "statement": "The first component in a fixed record shall start at offset 0 of the record.",
       "kind": "detailed",
       "clause": "4.1.9",
@@ -4793,13 +4793,13 @@
       "semantic_group_id": "m2010.clause.4.2.2",
       "source": {
         "path": "clauses/clause04_omt_components_datatypes_notes.tex",
-        "line": 632,
-        "end_line": 632
+        "line": 634,
+        "end_line": 634
       }
     },
     {
       "id": "req-3e1128f928bc",
-      "title": "Normative statement at clauses/clause04_omt_components_datatypes_notes.tex:634",
+      "title": "Normative statement at clauses/clause04_omt_components_datatypes_notes.tex:636",
       "statement": "Zero or more padding bytes shall be added to each component, except the last, to ensure that the next component in the record is properly aligned.",
       "kind": "detailed",
       "clause": "4.1.9",
@@ -4815,13 +4815,13 @@
       "semantic_group_id": "m2010.clause.4.2.2",
       "source": {
         "path": "clauses/clause04_omt_components_datatypes_notes.tex",
-        "line": 634,
-        "end_line": 634
+        "line": 636,
+        "end_line": 636
       }
     },
     {
       "id": "req-807e5bbdf786",
-      "title": "Normative statement at clauses/clause04_omt_components_datatypes_notes.tex:634",
+      "title": "Normative statement at clauses/clause04_omt_components_datatypes_notes.tex:636",
       "statement": "The number of padding bytes after such a component $i$ of a fixed record with this encoding is the smallest nonnegative value of $P_i$ that satisfies Equation (1): (Offset_i + Size_i + P_i) V_i+1 = 0 where \\= $Offset_i$ \\> is the offset of the component $i$ of the record (in bytes) $Size_i$ \\> is the size of the component $i$ of the record (in bytes) $V_i+1$ \\> is the octet boundary value of component $(i+1)$ of the record Padding bytes shall not be added after the last component of the record.",
       "kind": "detailed",
       "clause": "4.1.9",
@@ -4837,13 +4837,13 @@
       "semantic_group_id": "req-5baeea5b5288",
       "source": {
         "path": "clauses/clause04_omt_components_datatypes_notes.tex",
-        "line": 634,
-        "end_line": 651
+        "line": 636,
+        "end_line": 653
       }
     },
     {
       "id": "req-24e1d3a56f27",
-      "title": "Normative statement at clauses/clause04_omt_components_datatypes_notes.tex:651",
+      "title": "Normative statement at clauses/clause04_omt_components_datatypes_notes.tex:653",
       "statement": "The size of a fixed record shall include any added padding bytes.",
       "kind": "detailed",
       "clause": "4.1.9",
@@ -4859,13 +4859,13 @@
       "semantic_group_id": "m2010.clause.4.2.2",
       "source": {
         "path": "clauses/clause04_omt_components_datatypes_notes.tex",
-        "line": 651,
-        "end_line": 651
+        "line": 653,
+        "end_line": 653
       }
     },
     {
       "id": "req-e30123bb3dbe",
-      "title": "Normative statement at clauses/clause04_omt_components_datatypes_notes.tex:685",
+      "title": "Normative statement at clauses/clause04_omt_components_datatypes_notes.tex:687",
       "statement": "10.8512.4 4.13.9.2 HLAvariantRecord The HLAvariantRecord encoding shall consist of the discriminant followed by the alternative associated with the value of the discriminant.",
       "kind": "detailed",
       "clause": "4.1.9",
@@ -4881,13 +4881,13 @@
       "semantic_group_id": "req-69ca8017ffa5",
       "source": {
         "path": "clauses/clause04_omt_components_datatypes_notes.tex",
-        "line": 685,
-        "end_line": 686
+        "line": 687,
+        "end_line": 688
       }
     },
     {
       "id": "req-b1d5073c1959",
-      "title": "Normative statement at clauses/clause04_omt_components_datatypes_notes.tex:686",
+      "title": "Normative statement at clauses/clause04_omt_components_datatypes_notes.tex:688",
       "statement": "The discriminant shall be placed at offset 0 of the record.",
       "kind": "detailed",
       "clause": "4.1.9",
@@ -4903,13 +4903,13 @@
       "semantic_group_id": "m2010.clause.4.2.2",
       "source": {
         "path": "clauses/clause04_omt_components_datatypes_notes.tex",
-        "line": 686,
-        "end_line": 686
+        "line": 688,
+        "end_line": 688
       }
     },
     {
       "id": "req-0b1d62420b45",
-      "title": "Normative statement at clauses/clause04_omt_components_datatypes_notes.tex:688",
+      "title": "Normative statement at clauses/clause04_omt_components_datatypes_notes.tex:690",
       "statement": "If no alternative applies to the value contained in the discriminant, padding bytes shall be added (if required) after the discriminant to ensure that its size in bytes is equal to its octet boundary value.",
       "kind": "detailed",
       "clause": "4.1.9",
@@ -4925,13 +4925,13 @@
       "semantic_group_id": "m2010.clause.4.2.2",
       "source": {
         "path": "clauses/clause04_omt_components_datatypes_notes.tex",
-        "line": 688,
-        "end_line": 688
+        "line": 690,
+        "end_line": 690
       }
     },
     {
       "id": "req-5356baa37850",
-      "title": "Normative statement at clauses/clause04_omt_components_datatypes_notes.tex:690",
+      "title": "Normative statement at clauses/clause04_omt_components_datatypes_notes.tex:692",
       "statement": "If there is an alternative for the value contained in the discriminant, padding bytes shall be added (if required) after the discriminant to ensure that the alternative is properly aligned.",
       "kind": "detailed",
       "clause": "4.1.9",
@@ -4947,13 +4947,13 @@
       "semantic_group_id": "m2010.clause.4.2.2",
       "source": {
         "path": "clauses/clause04_omt_components_datatypes_notes.tex",
-        "line": 690,
-        "end_line": 690
+        "line": 692,
+        "end_line": 692
       }
     },
     {
       "id": "req-97a3ae8f6215",
-      "title": "Normative statement at clauses/clause04_omt_components_datatypes_notes.tex:706",
+      "title": "Normative statement at clauses/clause04_omt_components_datatypes_notes.tex:708",
       "statement": "The size of the variant record shall include any added padding bytes.",
       "kind": "detailed",
       "clause": "4.1.9",
@@ -4969,13 +4969,13 @@
       "semantic_group_id": "m2010.clause.4.2.2",
       "source": {
         "path": "clauses/clause04_omt_components_datatypes_notes.tex",
-        "line": 706,
-        "end_line": 706
+        "line": 708,
+        "end_line": 708
       }
     },
     {
       "id": "req-d100a4084490",
-      "title": "Normative statement at clauses/clause04_omt_components_datatypes_notes.tex:706",
+      "title": "Normative statement at clauses/clause04_omt_components_datatypes_notes.tex:708",
       "statement": "Padding bytes shall not be added after the alternative.",
       "kind": "detailed",
       "clause": "4.1.9",
@@ -4991,13 +4991,13 @@
       "semantic_group_id": "req-60c988e065e0",
       "source": {
         "path": "clauses/clause04_omt_components_datatypes_notes.tex",
-        "line": 706,
-        "end_line": 706
+        "line": 708,
+        "end_line": 708
       }
     },
     {
       "id": "req-d21b596ae618",
-      "title": "Normative statement at clauses/clause04_omt_components_datatypes_notes.tex:749",
+      "title": "Normative statement at clauses/clause04_omt_components_datatypes_notes.tex:751",
       "statement": "10.8512.4 4.13.9.3 HLAfixedArray The HLAfixedArray encoding is intended for arrays with fixed cardinality and shall consist of the encoding of each element in sequence.",
       "kind": "detailed",
       "clause": "4.1.9",
@@ -5013,13 +5013,13 @@
       "semantic_group_id": "req-b278c1196e04",
       "source": {
         "path": "clauses/clause04_omt_components_datatypes_notes.tex",
-        "line": 749,
-        "end_line": 750
+        "line": 751,
+        "end_line": 752
       }
     },
     {
       "id": "req-59d88fbc0e7c",
-      "title": "Normative statement at clauses/clause04_omt_components_datatypes_notes.tex:750",
+      "title": "Normative statement at clauses/clause04_omt_components_datatypes_notes.tex:752",
       "statement": "The first element of the array shall be placed starting at offset 0 of the array.",
       "kind": "detailed",
       "clause": "4.1.9",
@@ -5035,13 +5035,13 @@
       "semantic_group_id": "m2010.clause.4.2.2",
       "source": {
         "path": "clauses/clause04_omt_components_datatypes_notes.tex",
-        "line": 750,
-        "end_line": 750
+        "line": 752,
+        "end_line": 752
       }
     },
     {
       "id": "req-c7c1ef09d104",
-      "title": "Normative statement at clauses/clause04_omt_components_datatypes_notes.tex:752",
+      "title": "Normative statement at clauses/clause04_omt_components_datatypes_notes.tex:754",
       "statement": "The number of padding bytes after each element $i$ of an array, except the last element, with this encoding is the smallest nonnegative value of $P_i$ that satisfies Equation (3): (Size_i + P_i) V = 0 where \\= $Size_i$ \\> is the size of the $i$th element of the array (in bytes) $V$ \\> is the octet boundary value of the element type Padding bytes shall not be added after the last element of the array.",
       "kind": "detailed",
       "clause": "4.1.9",
@@ -5057,13 +5057,13 @@
       "semantic_group_id": "req-15cdd539c6c7",
       "source": {
         "path": "clauses/clause04_omt_components_datatypes_notes.tex",
-        "line": 752,
-        "end_line": 763
+        "line": 754,
+        "end_line": 765
       }
     },
     {
       "id": "req-0bd4dc911b9d",
-      "title": "Normative statement at clauses/clause04_omt_components_datatypes_notes.tex:763",
+      "title": "Normative statement at clauses/clause04_omt_components_datatypes_notes.tex:765",
       "statement": "The size of the fixed array shall include any added padding bytes.",
       "kind": "detailed",
       "clause": "4.1.9",
@@ -5079,13 +5079,13 @@
       "semantic_group_id": "m2010.clause.4.2.2",
       "source": {
         "path": "clauses/clause04_omt_components_datatypes_notes.tex",
-        "line": 763,
-        "end_line": 763
+        "line": 765,
+        "end_line": 765
       }
     },
     {
       "id": "req-9a7423d41c24",
-      "title": "Normative statement at clauses/clause04_omt_components_datatypes_notes.tex:795",
+      "title": "Normative statement at clauses/clause04_omt_components_datatypes_notes.tex:797",
       "statement": "10.8512.4 4.13.9.4 HLAvariableArray The HLAvariableArray encoding is intended for arrays with variable (including dynamic) cardinality and shall consist of a number\\_of\\_elements component encoded as an HLAinteger32BE, followed by the encoding of each element in sequence.",
       "kind": "detailed",
       "clause": "4.1.9",
@@ -5101,13 +5101,13 @@
       "semantic_group_id": "m2010.clause.4.2.2",
       "source": {
         "path": "clauses/clause04_omt_components_datatypes_notes.tex",
-        "line": 795,
-        "end_line": 796
+        "line": 797,
+        "end_line": 798
       }
     },
     {
       "id": "req-3fb19445df10",
-      "title": "Normative statement at clauses/clause04_omt_components_datatypes_notes.tex:796",
+      "title": "Normative statement at clauses/clause04_omt_components_datatypes_notes.tex:798",
       "statement": "The number\\_of\\_elements component shall start at offset 0 of the array.",
       "kind": "detailed",
       "clause": "4.1.9",
@@ -5123,13 +5123,13 @@
       "semantic_group_id": "req-3d8a57cd2b60",
       "source": {
         "path": "clauses/clause04_omt_components_datatypes_notes.tex",
-        "line": 796,
-        "end_line": 796
+        "line": 798,
+        "end_line": 798
       }
     },
     {
       "id": "req-01d95d918d67",
-      "title": "Normative statement at clauses/clause04_omt_components_datatypes_notes.tex:798",
+      "title": "Normative statement at clauses/clause04_omt_components_datatypes_notes.tex:800",
       "statement": "Padding bytes, if required, shall be added after the number\\_of\\_elements component to ensure that the first element in the array is properly aligned.",
       "kind": "detailed",
       "clause": "4.1.9",
@@ -5145,13 +5145,13 @@
       "semantic_group_id": "m2010.clause.4.2.2",
       "source": {
         "path": "clauses/clause04_omt_components_datatypes_notes.tex",
-        "line": 798,
-        "end_line": 798
+        "line": 800,
+        "end_line": 800
       }
     },
     {
       "id": "req-91156d351c27",
-      "title": "Normative statement at clauses/clause04_omt_components_datatypes_notes.tex:809",
+      "title": "Normative statement at clauses/clause04_omt_components_datatypes_notes.tex:811",
       "statement": "The size of the variable array shall include any added padding bytes.",
       "kind": "detailed",
       "clause": "4.1.9",
@@ -5167,8 +5167,8 @@
       "semantic_group_id": "m2010.clause.4.2.2",
       "source": {
         "path": "clauses/clause04_omt_components_datatypes_notes.tex",
-        "line": 809,
-        "end_line": 809
+        "line": 811,
+        "end_line": 811
       }
     },
     {
@@ -5613,7 +5613,7 @@
     },
     {
       "id": "req-1ed1d5d14b02",
-      "title": "Normative statement at clauses/clause04_omt_components_datatypes_notes.tex:927",
+      "title": "Normative statement at clauses/clause04_omt_components_datatypes_notes.tex:929",
       "statement": "In the tabular OMT format, this notes pointer shall consist of a uniquely identifying note label (or a series of comma-separated labels) preceded by an asterisk and enclosed by brackets.",
       "kind": "detailed",
       "clause": "4.2.1",
@@ -5629,13 +5629,13 @@
       "semantic_group_id": "m2010.clause.4.2.2",
       "source": {
         "path": "clauses/clause04_omt_components_datatypes_notes.tex",
-        "line": 927,
-        "end_line": 927
+        "line": 929,
+        "end_line": 929
       }
     },
     {
       "id": "req-fd5325e63b21",
-      "title": "Normative statement at clauses/clause04_omt_components_datatypes_notes.tex:927",
+      "title": "Normative statement at clauses/clause04_omt_components_datatypes_notes.tex:929",
       "statement": "The mechanism for attaching one or more notes to an OMT table entry shall be to include a notes pointer in the appropriate table cell.",
       "kind": "detailed",
       "clause": "4.2.1",
@@ -5651,13 +5651,13 @@
       "semantic_group_id": "req-9208df7d70d0",
       "source": {
         "path": "clauses/clause04_omt_components_datatypes_notes.tex",
-        "line": 927,
-        "end_line": 927
+        "line": 929,
+        "end_line": 929
       }
     },
     {
       "id": "req-ff49f74a1a00",
-      "title": "Normative statement at clauses/clause04_omt_components_datatypes_notes.tex:927",
+      "title": "Normative statement at clauses/clause04_omt_components_datatypes_notes.tex:929",
       "statement": "The notes themselves shall be associated with the note label and included in this table.",
       "kind": "detailed",
       "clause": "4.2.1",
@@ -5673,8 +5673,8 @@
       "semantic_group_id": "req-d4d4a0a8d795",
       "source": {
         "path": "clauses/clause04_omt_components_datatypes_notes.tex",
-        "line": 927,
-        "end_line": 927
+        "line": 929,
+        "end_line": 929
       }
     },
     {
@@ -6119,7 +6119,7 @@
     },
     {
       "id": "req-dcafa187bc6d",
-      "title": "Normative statement at clauses/clause04_omt_components_datatypes_notes.tex:930",
+      "title": "Normative statement at clauses/clause04_omt_components_datatypes_notes.tex:932",
       "statement": "The template that shall be used for recording notes is illustrated in Table 38.",
       "kind": "detailed",
       "clause": "4.2.2",
@@ -6135,8 +6135,8 @@
       "semantic_group_id": "m2010.clause.4.2.2",
       "source": {
         "path": "clauses/clause04_omt_components_datatypes_notes.tex",
-        "line": 930,
-        "end_line": 930
+        "line": 932,
+        "end_line": 932
       }
     },
     {
@@ -12148,11 +12148,11 @@
     {
       "id": "req-7b8b02629fb9",
       "title": "Normative statement at annexes/annex_c.tex:108",
-      "statement": "The following principles shall be applied to support such activity:",
+      "statement": "The following principles shall be applied to support such activity: Check to see if the new dimension does not introduce conflict with any dimension sub-elements (i.e., datatypes) that already exist in the FOM (or SOM). This is necessary to determine if the dimension can be inserted under that parent in the FOM (or SOM).",
       "kind": "detailed",
       "clause": "C",
       "clause_id": "clause-C",
-      "machine_statement": "The following principles shall be applied to support such activity:",
+      "machine_statement": "The following principles shall be applied to support such activity: Check to see if the new dimension does not introduce conflict with any dimension sub-elements (i.e., datatypes) that already exist in the FOM (or SOM). This is necessary to determine if the dimension can be inserted under that parent in the FOM (or SOM).",
       "transition_ids": [],
       "coverage_kind": "cross-cutting",
       "coverage_note": "Source-derived normative statement retained at clause scope; no modeled state transition was asserted.",
@@ -12164,7 +12164,7 @@
       "source": {
         "path": "annexes/annex_c.tex",
         "line": 108,
-        "end_line": 108
+        "end_line": 111
       }
     },
     {
@@ -12302,11 +12302,11 @@
     {
       "id": "req-8e810207399b",
       "title": "Normative statement at annexes/annex_c.tex:136",
-      "statement": "The following principles shall be applied to support such activity:",
+      "statement": "The following principles shall be applied to support such activity: Check to see if an identical ancestry defined for the candidate synchronizationPoint already exists in FOM (or SOM). This is necessary to determine compatibility of a candidate synchronizationPoint, and to determine if any candidate synchronizationPoint parents need to be also merged.",
       "kind": "detailed",
       "clause": "C",
       "clause_id": "clause-C",
-      "machine_statement": "The following principles shall be applied to support such activity:",
+      "machine_statement": "The following principles shall be applied to support such activity: Check to see if an identical ancestry defined for the candidate synchronizationPoint already exists in FOM (or SOM). This is necessary to determine compatibility of a candidate synchronizationPoint, and to determine if any candidate synchronizationPoint parents need to be also merged.",
       "transition_ids": [],
       "coverage_kind": "cross-cutting",
       "coverage_note": "Source-derived normative statement retained at clause scope; no modeled state transition was asserted.",
@@ -12318,7 +12318,7 @@
       "source": {
         "path": "annexes/annex_c.tex",
         "line": 136,
-        "end_line": 136
+        "end_line": 139
       }
     },
     {
@@ -12566,11 +12566,11 @@
     {
       "id": "req-1d717ab21b50",
       "title": "Normative statement at annexes/annex_c.tex:187",
-      "statement": "The following principles shall be applied to support such activity:",
+      "statement": "The following principles shall be applied to support such activity: Check to see if an identical ancestry defined for the candidate update rate already exists in FOM (or SOM). (i.e., candidate updateRate parents exist).",
       "kind": "detailed",
       "clause": "C",
       "clause_id": "clause-C",
-      "machine_statement": "The following principles shall be applied to support such activity:",
+      "machine_statement": "The following principles shall be applied to support such activity: Check to see if an identical ancestry defined for the candidate update rate already exists in FOM (or SOM). (i.e., candidate updateRate parents exist).",
       "transition_ids": [],
       "coverage_kind": "cross-cutting",
       "coverage_note": "Source-derived normative statement retained at clause scope; no modeled state transition was asserted.",
@@ -12582,7 +12582,7 @@
       "source": {
         "path": "annexes/annex_c.tex",
         "line": 187,
-        "end_line": 187
+        "end_line": 190
       }
     },
     {
