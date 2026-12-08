@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import csv
 import re
+import unicodedata
 from collections.abc import Iterable, Sequence
 from dataclasses import astuple, dataclass, fields
 from html import escape
@@ -91,6 +92,14 @@ def render_catalog_html(rows: Sequence[CatalogRow]) -> str:
     return "\n".join((*parts, "</body></html>", ""))
 
 
+def _formula_like(value: str) -> bool:
+    normalized = unicodedata.normalize("NFKC", value)
+    for char in normalized:
+        if not char.isspace() and unicodedata.category(char) not in {"Cc", "Cf"}:
+            return char in "=+-@"
+    return False
+
+
 def write_requirements_catalog(
     corpus_root: Path,
     output: Path,
@@ -102,14 +111,17 @@ def write_requirements_catalog(
         raise ValueError("catalog output must have a .csv or .html extension")
     if not documents or len(documents) != len(set(documents)) or set(documents) - STANDARDS.keys():
         raise ValueError("select distinct 2025 HLA document IDs")
-    roots = document_roots(corpus_root, documents)
+    try:
+        roots = document_roots(corpus_root, documents)
+    except KeyError as error:
+        raise ValueError(f"document missing from corpus catalog: {error}") from error
     rows = catalog_rows(load_hla_corpus(roots, workspace_root=corpus_root).documents)
     if not rows:
         raise ValueError("catalog contains no canonical requirements")
     if suffix == ".csv":
         # Validate before opening the output; preserve text without adding escape prefixes.
         values = tuple(astuple(row) for row in rows)
-        if any(value.lstrip().startswith(("=", "+", "-", "@")) for row in values for value in row):
+        if any(_formula_like(value) for row in values for value in row):
             raise ValueError("catalog contains a spreadsheet formula-like field; use HTML")
         with output.open("w", encoding="utf-8-sig", newline="") as stream:
             writer = csv.writer(stream)

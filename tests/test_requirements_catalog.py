@@ -121,12 +121,39 @@ def test_projection_rejects_internal_references() -> None:
         catalog.catalog_rows((_model("See https://github.com/example/example/blob/main/file."),))
 
 
+@pytest.mark.parametrize("statement", ["  =1+1", "\ufeff\u200b\t=1+1", "\uff1d1+1"])
 def test_csv_formula_rejection_does_not_clobber_destination(
-    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, statement: str
 ) -> None:
-    _install_fixture(monkeypatch, _model("  =1+1"))
+    _install_fixture(monkeypatch, _model(statement))
     output = tmp_path / "existing.csv"
     output.write_bytes(b"keep this")
     with pytest.raises(ValueError, match="formula-like"):
         catalog.write_requirements_catalog(tmp_path, output, (DOCUMENT,))
     assert output.read_bytes() == b"keep this"
+
+
+def test_cli_reports_a_document_missing_from_the_workspace(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    def missing_document(root: Path, documents: tuple[str, ...]) -> tuple[Path, ...]:
+        raise KeyError(documents[0])
+
+    monkeypatch.setattr(catalog, "document_roots", missing_document)
+    output = tmp_path / "requirements.csv"
+    assert (
+        main(
+            [
+                "--root",
+                str(tmp_path),
+                "catalog",
+                "--document",
+                DOCUMENT,
+                "--output",
+                str(output),
+            ]
+        )
+        == 2
+    )
+    assert "document missing from corpus catalog" in capsys.readouterr().err
+    assert not output.exists()
