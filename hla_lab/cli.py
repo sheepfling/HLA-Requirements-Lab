@@ -21,6 +21,7 @@ from hla_lab.traceability import semantic_coverage, spec_readiness
 
 from .paths import document_entry_for_path, document_ids, document_roots, repository_root, resources
 from .publication.publication_registry import load_release_manifest
+from .publication.requirements_catalog import STANDARDS, write_requirements_catalog
 from .schemas import SCHEMA_NAMES, schema_for, write_schema
 
 
@@ -486,6 +487,18 @@ def _test_command(args: argparse.Namespace) -> int:
     return _test(TestCommand(parallel=args.parallel, pytest_args=tuple(args.pytest_args)))
 
 
+def _catalog_command(args: argparse.Namespace) -> int:
+    try:
+        count = write_requirements_catalog(
+            repository_root(), args.output, tuple(args.document or STANDARDS)
+        )
+    except (OSError, ValueError) as error:
+        print(f"catalog: {error}", file=sys.stderr)
+        return 2
+    print(f"wrote {count:,} canonical requirements to {args.output}")
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="hla-lab",
@@ -555,6 +568,13 @@ def build_parser() -> argparse.ArgumentParser:
     matrix.add_argument("--edition", choices=("2010", "2025"), default="2025")
     matrix.add_argument("--corpus-root", type=Path, help=argparse.SUPPRESS)
     matrix.set_defaults(handler=_matrix_command)
+
+    catalog = subparsers.add_parser(
+        "catalog", help="export the standalone 2025 requirements catalog"
+    )
+    catalog.add_argument("--document", choices=tuple(STANDARDS), action="append")
+    catalog.add_argument("--output", type=Path, required=True, help="destination .csv or .html")
+    catalog.set_defaults(handler=_catalog_command)
 
     clean = subparsers.add_parser("clean", help="remove generated products from all documents")
     clean.set_defaults(command="clean", handler=_clean_command)

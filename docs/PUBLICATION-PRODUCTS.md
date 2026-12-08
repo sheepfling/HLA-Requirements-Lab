@@ -39,3 +39,28 @@ source front matter are excluded by the data-driven
 `faithful_body_exclude_path_parts` setting in `data/release/documents.json`.
 The semantic corpus remains complete; this only trims the document view used by
 the lab's requirements and traceability workflows.
+
+
+## Standalone 2025 requirements catalog
+
+Run either command from a corpus checkout:
+
+```sh
+hla-lab --root . catalog --output hla-2025.csv
+hla-lab --root . catalog --output hla-2025.html
+```
+
+Both formats inline the canonical requirement text and map each stable
+`qualified_id` to the originating IEEE standard and clause. The IDs are catalog
+identifiers, not IEEE-assigned numbers. The HTML is readable offline, and the CSV
+is one row per canonical requirement. The default covers IEEE 1516-2025,
+1516.1-2025 and 1516.2-2025. To export a subset, pass a repeatable
+`--document` option such as `--document hla-1516.2-2025`. The destination's
+parent directory must already exist.
+
+This is a document-facing projection, not the internal source audit or
+the compliance evidence bundle. It leaves out repository locations,
+source-adapter metadata, and excluded candidate records. It refuses to
+publish a partial catalog if any candidate is unreviewed or deferred.
+The generated files are local deliverables; do not commit or distribute
+source-derived exports without the appropriate rights.
