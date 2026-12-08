@@ -110,6 +110,7 @@ hla-lab --root . docs             # list supported document roots
 hla-lab --root . status           # check all documents
 hla-lab --root . map hla-1516.1-2025  # show semantic mapping coverage
 hla-lab --root . matrix --edition 2025 # generate compliance manifest and CSVs
+hla-lab --root . catalog --output hla-2025.csv # standalone IEEE clause and ID crosswalk
 hla-lab --root . build            # build all document products
 hla-lab --root . generate topics/ieee/hla-1516.1-2025
 hla-lab --root . build topics/fixture/non-hla-demo-2025
